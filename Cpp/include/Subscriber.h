@@ -1,7 +1,7 @@
 /**
  *
  * Copyright (C) 2006-2009 Anton Gravestam.
- * Copyright (C) 2018-2025 Lennart Andersson.
+ * Copyright (C) 2018-2026 Lennart Andersson.
  *
  * This file is part of OPS (Open Publish Subscribe).
  *
@@ -91,7 +91,7 @@ namespace ops
         ///Returns the number of reserved messages in the underlying ReceiveDataHandler
         // This value is the total nr for this topic on this participant not only
         // for this subscriber.
-        int numReservedMessages() const                                              // (CB)
+        size_t numReservedMessages() const                                              // (CB)
         {
             return receiveDataHandler->numReservedMessages();
         }

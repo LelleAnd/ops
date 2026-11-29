@@ -1,6 +1,6 @@
 /**
 *
-* Copyright (C) 2018-2020 Lennart Andersson.
+* Copyright (C) 2018-2026 Lennart Andersson.
 *
 * This file is part of OPS (Open Publish Subscribe).
 *
@@ -96,7 +96,7 @@ TEST(Test_Subscriber, TestBase) {
 
         // getTopic()
 
-        EXPECT_EQ(sub.numReservedMessages(), 0);
+        EXPECT_EQ(sub.numReservedMessages(), 0u);
 
         EXPECT_FALSE(mcl.cst.connected);
 

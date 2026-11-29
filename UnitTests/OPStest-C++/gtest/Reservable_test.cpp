@@ -1,6 +1,6 @@
 /**
 *
-* Copyright (C) 2018-2019 Lennart Andersson.
+* Copyright (C) 2018-2026 Lennart Andersson.
 *
 * This file is part of OPS (Open Publish Subscribe).
 *
@@ -95,7 +95,7 @@ TEST(Test_Reservable, TestRefHandler) {
 	EXPECT_EQ(MyObject_Ctr, 0);
 
 	ReferenceHandler ref;
-	EXPECT_EQ(ref.size(), 0);
+	EXPECT_EQ(ref.size(), 0u);
 
 	MyObject* obj = new MyObject();
 	EXPECT_EQ(MyObject_Ctr, 1);
@@ -104,7 +104,7 @@ TEST(Test_Reservable, TestRefHandler) {
 	ref.addReservable(obj);
 	EXPECT_TRUE(obj->hasReferenceHandler());
 	EXPECT_TRUE(ref.isReferenced(*obj));
-	EXPECT_EQ(ref.size(), 1);
+	EXPECT_EQ(ref.size(), 1u);
 
 	obj->reserve();
 	obj->reserve();
@@ -112,13 +112,13 @@ TEST(Test_Reservable, TestRefHandler) {
 
 	obj->unreserve();
 	EXPECT_EQ(obj->getNrOfReservations(), 1);
-	EXPECT_EQ(ref.size(), 1);
+	EXPECT_EQ(ref.size(), 1u);
 
 	// If we now do unreserve(), obj should be deleted
 	obj->unreserve();
 	obj = nullptr;
 
-	EXPECT_EQ(ref.size(), 0);
+	EXPECT_EQ(ref.size(), 0u);
 	EXPECT_EQ(MyObject_Ctr, 0);
 
 	// Now add several objects
@@ -130,20 +130,20 @@ TEST(Test_Reservable, TestRefHandler) {
 	ref.addReservable(obj1);
 	ref.addReservable(obj2);
 	ref.addReservable(obj3);
-	EXPECT_EQ(ref.size(), 3);
+	EXPECT_EQ(ref.size(), 3u);
 
 	obj1->reserve();
 	obj2->reserve();
 	obj3->reserve();
 
 	obj2->unreserve(); obj2 = nullptr;
-	EXPECT_EQ(ref.size(), 2);
+	EXPECT_EQ(ref.size(), 2u);
 	EXPECT_EQ(MyObject_Ctr, 2);
 	obj1->unreserve(); obj1 = nullptr;
-	EXPECT_EQ(ref.size(), 1);
+	EXPECT_EQ(ref.size(), 1u);
 	EXPECT_EQ(MyObject_Ctr, 1);
 	obj3->unreserve(); obj3 = nullptr;
-	EXPECT_EQ(ref.size(), 0);
+	EXPECT_EQ(ref.size(), 0u);
 	EXPECT_EQ(MyObject_Ctr, 0);
 }
 
@@ -193,7 +193,7 @@ TEST(Test_Reservable, TestCopy) {
 	EXPECT_EQ(MyObject_Ctr, 0);
 	{
 		ReferenceHandler ref;
-		EXPECT_EQ(ref.size(), 0);
+		EXPECT_EQ(ref.size(), 0u);
 
 		MyObject* obj = new MyObject();
 		ref.addReservable(obj);

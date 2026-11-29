@@ -36,8 +36,8 @@ namespace ops
 		void addReservable(Reservable* res)
 		{
 			SafeLock lock(*this);
-			references.push_back(res);
 			res->setReferenceHandler(this);
+			references.push_back(res);
 		}
 
 		bool isReferenced(const Reservable& res) const noexcept
@@ -52,9 +52,9 @@ namespace ops
 			}
 		}
 
-		int size() const noexcept
+		size_t size() const noexcept
 		{
-			return (int)references.size();
+			return references.size();
 		}
 
 	private:

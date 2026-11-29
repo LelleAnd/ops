@@ -67,7 +67,7 @@ namespace ops
 		void addListener(Listener<OPSMessage*>* listener, const Topic& top);
 		void removeListener(Listener<OPSMessage*>* listener, const Topic& top);
 
-		int numReservedMessages() const noexcept
+		size_t numReservedMessages() const noexcept
 		{
 			return messageReferenceHandler.size();
 		}

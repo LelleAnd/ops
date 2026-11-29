@@ -21,12 +21,14 @@ OPS_BUILD_EXAMPLES?=ON
 
 BOOST_ARCH?=
 
+ADDITIONAL_CMAKE_ARGS?=
+
 ################################################################################
 # Common defines
 CCV=$(shell $(CC) -dumpversion)
 CXXV=$(shell $(CXX) -dumpversion)
 
-COMMON_DEFINES_FOR_CMAKE= \
+COMMON_DEFINES_FOR_CMAKE=$(ADDITIONAL_CMAKE_ARGS) \
 			-DCMAKE_INSTALL_PREFIX=$(INSTALL_PREFIX) \
 			-DCMAKE_CXX_STANDARD=$(CXXSTANDARD) \
 			-DOPS_BUILD_CPP=$(OPS_BUILD_CPP) \

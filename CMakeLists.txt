@@ -40,6 +40,7 @@ project(OPS VERSION 4.3.6)
 #
 #   CMAKE:
 #     CMAKE_CXX_STANDARD            default: 17 ( 14 / 17 / 20 / 23 )
+#     CMAKE_CXX_FLAGS               -
 #     CMAKE_BUILD_TYPE              Bootstrap / Debug / Opt
 #     BOOST_ARCH                    -
 #     OPS_BUILD_CPP                 default: ON
@@ -278,7 +279,7 @@ if (OPS_BUILD_CPP)
   	  set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -O2")
   	  string(REPLACE "-O3 -DNDEBUG" "" CMAKE_CXX_FLAGS_RELEASE ${CMAKE_CXX_FLAGS_RELEASE} )
     elseif(CMAKE_BUILD_TYPE MATCHES "Debug")
-  	  set(CMAKE_CXX_FLAGS "-g -fprofile-arcs -ftest-coverage -O0") #fPIC is set
+      set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -g -fprofile-arcs -ftest-coverage -O0") #fPIC is set
   	  string(REPLACE "-g" "" CMAKE_CXX_FLAGS_DEBUG ${CMAKE_CXX_FLAGS_DEBUG} )
     endif()
   #  set(warnings "-Wall -Wextra -Werror")

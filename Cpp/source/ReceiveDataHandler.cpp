@@ -102,6 +102,8 @@ namespace ops
 	// Called when there are no more listeners and we are about to be put on the garbage-list for later removal
     void ReceiveDataHandler::clear()
     {
+		const SafeLock lock(messageLock);
+
 		for (auto const& rdc : rdcs) {
 			rdc->clear();
 		}

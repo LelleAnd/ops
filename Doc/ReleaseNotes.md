@@ -4,6 +4,22 @@ The major changes for each release tag is noted below. For minor changes see the
 ## tags 4.3.x-y ##
 Requires the tinyxml2 library which 4.2.x-y doesn't.
 
+### 4.3.7-0 ###
+* Added possibility to add additional arguments to cmake calls
+* Added private constructor to generated C++ 'only definition' classes
+* C++: Added missing lock, that might have lead to assert() failures during shutdown
+* C++: Changed params to const ref in ErrorService::report()
+* C++: Changed return type on ReferenceHandler::size()
+* Delphi: Added version defines (in cmake-generated file *uOps.Version.pas*), e.g.:
+```
+  const
+    OPS_VERSION = '4.3.7';
+    OPS_VERSION_MAJOR = 4;
+    OPS_VERSION_MINOR = 3;
+    OPS_VERSION_PATCH = 7;
+    OPS_VERSION_NUMBER = 40307;
+```
+
 ### 4.3.6-0 ###
 * Updated published metadata for all languages to be in par with C++
 * C++: Changed visibility of referenceHandler in class Reservable

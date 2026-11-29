@@ -6,6 +6,8 @@ __packageDeclaration
 __classComment
 class __className
 {
+private:
+   __className() {}
 public:
 __declarations
 };

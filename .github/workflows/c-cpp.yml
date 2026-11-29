@@ -54,7 +54,7 @@ jobs:
       #  run: echo "BOOST_HOME=$BOOST_ROOT_1_72_0" >> $GITHUB_ENV
       #
       - name: Build
-        run: make BOOST_ARCH=-x64 CXXSTANDARD=17 TINYXML2_INSTALL_DIR=$HOME/tinyxml2/deploy
+        run: make BOOST_ARCH=-x64 OPS_BUILD_PYTHON=OFF CXXSTANDARD=17 TINYXML2_INSTALL_DIR=$HOME/tinyxml2/deploy
         env:
           MAKEFLAGS: "-j2"
       #
